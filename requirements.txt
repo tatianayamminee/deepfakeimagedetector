@@ -7,3 +7,5 @@ scikit-learn
 matplotlib
 pyarrow
 huggingface_hub
+opencv-python-headless
+timm

@@ -1,0 +1,47 @@
+{
+  "name": "dinov2_small_on_data_flux",
+  "data": "data_flux",
+  "trained_on": "data",
+  "backbone": "dinov2_small",
+  "initialised_from": "imagenet",
+  "augmentation": true,
+  "calibration_threshold": 0.14999999999999997,
+  "test_images": 2000,
+  "accuracy": 0.9085,
+  "accuracy_ci95": [
+    0.8955000042915344,
+    0.9204999804496765
+  ],
+  "precision": 0.9626274065685164,
+  "recall": 0.85,
+  "f1": 0.9028146574614976,
+  "roc_auc": 0.982106,
+  "confusion_matrix": {
+    "real_as_real": 967,
+    "real_as_ai": 33,
+    "ai_as_real": 150,
+    "ai_as_ai": 850
+  },
+  "correct_by_class": {
+    "Real": 0.967,
+    "FLUX.1-dev": 0.85
+  },
+  "clip_level": null,
+  "generator_identification_accuracy": null,
+  "robustness_accuracy": {
+    "clean": 0.9085,
+    "JPEG 70": 0.896,
+    "JPEG 40": 0.915,
+    "blur": 0.9075,
+    "half size": 0.8825,
+    "feed (half size + JPEG 50)": 0.863
+  },
+  "cost": {
+    "params_millions": 21.63111,
+    "size_mb": 86.52444,
+    "gflops": 5.514856704,
+    "cpu_ms_per_image": 50.235234182327986,
+    "train_minutes": null,
+    "train_device": null
+  }
+}

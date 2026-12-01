@@ -1,0 +1,62 @@
+{
+  "name": "video_only",
+  "data": "data_video",
+  "trained_on": "data_video",
+  "backbone": "mobilenet_v3_large",
+  "initialised_from": "detector",
+  "augmentation": true,
+  "calibration_threshold": 0.6,
+  "test_images": 4800,
+  "accuracy": 0.870625,
+  "precision": 0.8191603875134553,
+  "recall": 0.95125,
+  "f1": 0.8802776171197224,
+  "roc_auc": 0.9569421006944444,
+  "confusion_matrix": {
+    "real_as_real": 1896,
+    "real_as_ai": 504,
+    "ai_as_real": 117,
+    "ai_as_ai": 2283
+  },
+  "correct_by_class": {
+    "Real": 0.79,
+    "AnimateDiff": 0.9925,
+    "CogVideoX": 0.925,
+    "Runway": 0.9425,
+    "Stable Video Diffusion": 0.995,
+    "Veo": 0.87,
+    "VideoPoet": 0.9825
+  },
+  "clip_level": {
+    "clips": 1040,
+    "accuracy": 0.8778846153846154,
+    "roc_auc": 0.9634545454545455,
+    "real_correct": 0.8066666666666666,
+    "ai_correct": 0.975,
+    "accuracy_ci95": [
+      0.857692301273346,
+      0.8971154093742371
+    ]
+  },
+  "generator_identification_accuracy": 0.83,
+  "robustness_accuracy": {
+    "clean": 0.870625,
+    "JPEG 70": 0.8575,
+    "JPEG 40": 0.860625,
+    "blur": 0.8710416666666667,
+    "half size": 0.85875,
+    "feed (half size + JPEG 50)": 0.843125
+  },
+  "cost": {
+    "params_millions": 2.978679,
+    "size_mb": 11.914716,
+    "gflops": 0.21408768,
+    "cpu_ms_per_image": 39.98317583929747,
+    "train_minutes": 10.91506894826889,
+    "train_device": "mps"
+  },
+  "accuracy_ci95": [
+    0.8606250286102295,
+    0.8802083134651184
+  ]
+}

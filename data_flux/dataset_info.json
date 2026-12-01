@@ -1,0 +1,19 @@
+{
+  "source": "https://huggingface.co/datasets/bitmind/MS-COCO-unique___FLUX.1-dev",
+  "generators": {
+    "flux": "FLUX.1-dev"
+  },
+  "real_images": "test split only: the 1,000 MS COCO test photos of data/",
+  "preprocessing": "short side resized to 256 px, JPEG quality 92 (same as data/)",
+  "per_split": {
+    "train": {
+      "flux": 1400
+    },
+    "val": {
+      "flux": 100
+    },
+    "test": {
+      "flux": 1000
+    }
+  }
+}

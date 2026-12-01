@@ -1,0 +1,7 @@
+Test clips: 1040 (600 real, 440 AI), 16 frames at 8 per second each
+frames only (what we have)   accuracy 0.909  AUC 0.9757  real correct 93.8%  AI caught 86.8%
+     AI caught by generator: animatediff 94%, cogvideox 76%, runway 80%, svd 96%, veo 80%, videopoet 85%
+motion only (GRU)            accuracy 0.877  AUC 0.9400  real correct 84.5%  AI caught 92.0%
+     AI caught by generator: animatediff 93%, cogvideox 88%, runway 90%, svd 100%, veo 80%, videopoet 90%
+frames + motion (fused)      accuracy 0.894  AUC 0.9729  real correct 89.3%  AI caught 89.5%
+     AI caught by generator: animatediff 93%, cogvideox 81%, runway 88%, svd 98%, veo 80%, videopoet 89%

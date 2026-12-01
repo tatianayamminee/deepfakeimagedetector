@@ -1,0 +1,51 @@
+{
+  "name": "detector_seed2",
+  "data": "data",
+  "trained_on": "data",
+  "backbone": "mobilenet_v3_large",
+  "initialised_from": "imagenet",
+  "augmentation": true,
+  "calibration_threshold": 0.29,
+  "test_images": 2000,
+  "accuracy": 0.954,
+  "accuracy_ci95": [
+    0.9445000290870667,
+    0.9635000228881836
+  ],
+  "precision": 0.96900826446281,
+  "recall": 0.938,
+  "f1": 0.9532520325203252,
+  "roc_auc": 0.990293,
+  "confusion_matrix": {
+    "real_as_real": 970,
+    "real_as_ai": 30,
+    "ai_as_real": 62,
+    "ai_as_ai": 938
+  },
+  "correct_by_class": {
+    "Real": 0.97,
+    "Stable Diffusion 2.1": 0.905,
+    "SDXL": 0.965,
+    "Stable Diffusion 3": 0.92,
+    "DALL-E 3": 0.995,
+    "Midjourney v6": 0.905
+  },
+  "clip_level": null,
+  "generator_identification_accuracy": 0.863,
+  "robustness_accuracy": {
+    "clean": 0.954,
+    "JPEG 70": 0.9125,
+    "JPEG 40": 0.915,
+    "blur": 0.9055,
+    "half size": 0.8895,
+    "feed (half size + JPEG 50)": 0.878
+  },
+  "cost": {
+    "params_millions": 2.977718,
+    "size_mb": 11.910872,
+    "gflops": 0.21408672,
+    "cpu_ms_per_image": 46.36340166442096,
+    "train_minutes": 25.034229516983032,
+    "train_device": "mps"
+  }
+}

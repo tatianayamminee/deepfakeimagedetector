@@ -1,0 +1,47 @@
+{
+  "name": "detector_on_data_flux",
+  "data": "data_flux",
+  "trained_on": "data",
+  "backbone": "mobilenet_v3_large",
+  "initialised_from": "imagenet",
+  "augmentation": true,
+  "calibration_threshold": 0.4799999999999999,
+  "test_images": 2000,
+  "accuracy": 0.8625,
+  "accuracy_ci95": [
+    0.847000002861023,
+    0.8774999976158142
+  ],
+  "precision": 0.967741935483871,
+  "recall": 0.75,
+  "f1": 0.8450704225352113,
+  "roc_auc": 0.9654710000000001,
+  "confusion_matrix": {
+    "real_as_real": 975,
+    "real_as_ai": 25,
+    "ai_as_real": 250,
+    "ai_as_ai": 750
+  },
+  "correct_by_class": {
+    "Real": 0.975,
+    "FLUX.1-dev": 0.75
+  },
+  "clip_level": null,
+  "generator_identification_accuracy": null,
+  "robustness_accuracy": {
+    "clean": 0.8625,
+    "JPEG 70": 0.801,
+    "JPEG 40": 0.8395,
+    "blur": 0.878,
+    "half size": 0.853,
+    "feed (half size + JPEG 50)": 0.844
+  },
+  "cost": {
+    "params_millions": 2.977718,
+    "size_mb": 11.910872,
+    "gflops": 0.21408672,
+    "cpu_ms_per_image": 41.69149584136903,
+    "train_minutes": null,
+    "train_device": null
+  }
+}

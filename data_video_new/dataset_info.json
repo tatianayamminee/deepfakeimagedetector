@@ -1,0 +1,22 @@
+{
+  "source": "https://huggingface.co/datasets/OmerXYZ/comgenvid",
+  "paper": "Training-free Detection of Generated Videos via Spatial-Temporal Likelihoods (CVPR 2026)",
+  "generators": {
+    "sora": "Sora",
+    "veo3": "Veo 3"
+  },
+  "real_videos": "MSVD clips",
+  "preprocessing": "4 evenly spaced frames per clip, short side 256 px, JPEG quality 92",
+  "split": "by clip; 300 extra real clips in the train split only",
+  "per_split": {
+    "test real clips": 40,
+    "test sora clips": 40,
+    "test veo3 clips": 40,
+    "train real clips": 350,
+    "train sora clips": 50,
+    "train veo3 clips": 50,
+    "val real clips": 10,
+    "val sora clips": 10,
+    "val veo3 clips": 10
+  }
+}

@@ -1,6 +1,9 @@
 {
   "name": "detector",
+  "data": "data",
+  "trained_on": "data",
   "backbone": "mobilenet_v3_large",
+  "initialised_from": "imagenet",
   "augmentation": true,
   "calibration_threshold": 0.4799999999999999,
   "test_images": 2000,
@@ -16,13 +19,14 @@
     "ai_as_ai": 943
   },
   "correct_by_class": {
-    "Real photos": 0.975,
+    "Real": 0.975,
     "Stable Diffusion 2.1": 0.905,
     "SDXL": 0.94,
     "Stable Diffusion 3": 0.9,
     "DALL-E 3": 1.0,
     "Midjourney v6": 0.97
   },
+  "clip_level": null,
   "generator_identification_accuracy": 0.849,
   "robustness_accuracy": {
     "clean": 0.959,
@@ -36,8 +40,12 @@
     "params_millions": 2.977718,
     "size_mb": 11.910872,
     "gflops": 0.21408672,
-    "cpu_ms_per_image": 38.87058167718351,
+    "cpu_ms_per_image": 42.75369167793542,
     "train_minutes": 12.270557018121083,
     "train_device": "mps"
-  }
+  },
+  "accuracy_ci95": [
+    0.949999988079071,
+    0.9674999713897705
+  ]
 }

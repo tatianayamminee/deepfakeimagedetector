@@ -1,0 +1,47 @@
+{
+  "name": "image_ensemble_v2_on_data_flux",
+  "data": "data_flux",
+  "trained_on": "data",
+  "backbone": "vote of mobilenet_v3_large + dinov2_small",
+  "initialised_from": "ensemble",
+  "augmentation": true,
+  "calibration_threshold": null,
+  "test_images": 2000,
+  "accuracy": 0.9075,
+  "accuracy_ci95": [
+    0.8945000171661377,
+    0.9200000166893005
+  ],
+  "precision": 0.9788484136310224,
+  "recall": 0.833,
+  "f1": 0.9000540248514317,
+  "roc_auc": 0.98505,
+  "confusion_matrix": {
+    "real_as_real": 982,
+    "real_as_ai": 18,
+    "ai_as_real": 167,
+    "ai_as_ai": 833
+  },
+  "correct_by_class": {
+    "Real": 0.982,
+    "FLUX.1-dev": 0.833
+  },
+  "clip_level": null,
+  "generator_identification_accuracy": null,
+  "robustness_accuracy": {
+    "clean": 0.9075,
+    "JPEG 70": 0.879,
+    "JPEG 40": 0.9045,
+    "blur": 0.9115,
+    "half size": 0.8905,
+    "feed (half size + JPEG 50)": 0.875
+  },
+  "cost": {
+    "params_millions": 24.608828,
+    "size_mb": 98.435312,
+    "gflops": 5.728943424,
+    "cpu_ms_per_image": 113.30006415955722,
+    "train_minutes": null,
+    "train_device": null
+  }
+}

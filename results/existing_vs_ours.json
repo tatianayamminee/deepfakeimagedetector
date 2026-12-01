@@ -1,0 +1,25 @@
+{
+ "summary": {
+  "images": 2000,
+  "set": "2,000 test images",
+  "NPR (CVPR 2024)": {
+   "accuracy": 0.494,
+   "real_correct": 0.974,
+   "ai_caught": 0.014,
+   "params_millions": 1.437761,
+   "file_mb": 17.393733,
+   "cpu_ms_per_image": 8.898708038032055,
+   "trained_on": "ProGAN images (4 classes), PNG files"
+  },
+  "Ours": {
+   "accuracy": 0.979,
+   "real_correct": 0.982,
+   "ai_caught": 0.976,
+   "params_millions": 24.608828,
+   "file_mb": 98.435312,
+   "cpu_ms_per_image": 56.89230081625283,
+   "trained_on": "Defactify (MS COCO + 5 diffusion generators), JPEG + augmentation",
+   "model": "image_ensemble_v2"
+  }
+ }
+}

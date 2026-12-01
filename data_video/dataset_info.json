@@ -1,0 +1,66 @@
+{
+  "source": "https://huggingface.co/datasets/faridlab/deepaction_v1",
+  "paper": "Human Action CLIPS: Detecting AI-generated Human Motion (Bohacek and Farid, 2024)",
+  "real_videos": "Pexels stock videos, one per action",
+  "generators": {
+    "animatediff": "AnimateDiff",
+    "cogvideox": "CogVideoX",
+    "runway": "Runway",
+    "svd": "Stable Video Diffusion",
+    "veo": "Veo",
+    "videopoet": "VideoPoet"
+  },
+  "seed": 490,
+  "preprocessing": "evenly spaced frames, short side resized to 256 px, JPEG quality 92",
+  "split": "by action, so no action and no real video is shared between train, val and test",
+  "per_split": {
+    "train": {
+      "animatediff clips": 350,
+      "animatediff frames": 1400,
+      "cogvideox clips": 350,
+      "cogvideox frames": 1400,
+      "real clips": 70,
+      "real frames": 8332,
+      "runway clips": 140,
+      "runway frames": 1400,
+      "svd clips": 350,
+      "svd frames": 1400,
+      "veo clips": 70,
+      "veo frames": 1400,
+      "videopoet clips": 280,
+      "videopoet frames": 1400
+    },
+    "val": {
+      "animatediff clips": 50,
+      "animatediff frames": 200,
+      "cogvideox clips": 50,
+      "cogvideox frames": 200,
+      "real clips": 10,
+      "real frames": 1200,
+      "runway clips": 20,
+      "runway frames": 200,
+      "svd clips": 50,
+      "svd frames": 200,
+      "veo clips": 10,
+      "veo frames": 200,
+      "videopoet clips": 40,
+      "videopoet frames": 200
+    },
+    "test": {
+      "animatediff clips": 100,
+      "animatediff frames": 400,
+      "cogvideox clips": 100,
+      "cogvideox frames": 400,
+      "real clips": 20,
+      "real frames": 2400,
+      "runway clips": 40,
+      "runway frames": 400,
+      "svd clips": 100,
+      "svd frames": 400,
+      "veo clips": 20,
+      "veo frames": 400,
+      "videopoet clips": 80,
+      "videopoet frames": 400
+    }
+  }
+}

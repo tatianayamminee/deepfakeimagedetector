@@ -1,0 +1,97 @@
+{
+  "train_minutes": 16.60994203488032,
+  "device": "mps",
+  "seed": 2,
+  "epochs": [
+    {
+      "epoch": 1,
+      "phase": "heads only",
+      "train_loss": 1.0224550448426413,
+      "train_acc": 0.6778239678899083,
+      "val_loss": 0.7241347589492798,
+      "val_acc": 0.754,
+      "seconds": 31.79870581626892
+    },
+    {
+      "epoch": 2,
+      "phase": "heads only",
+      "train_loss": 0.8748743197786699,
+      "train_acc": 0.7614678899082569,
+      "val_loss": 0.6968627490997314,
+      "val_acc": 0.769,
+      "seconds": 20.914838075637817
+    },
+    {
+      "epoch": 3,
+      "phase": "fine-tune",
+      "train_loss": 0.7265187840942943,
+      "train_acc": 0.8080561926605505,
+      "val_loss": 0.5046625599861145,
+      "val_acc": 0.836,
+      "seconds": 49.0381441116333
+    },
+    {
+      "epoch": 4,
+      "phase": "fine-tune",
+      "train_loss": 0.4679153085848607,
+      "train_acc": 0.8899082568807339,
+      "val_loss": 0.362404363155365,
+      "val_acc": 0.891,
+      "seconds": 52.14301013946533
+    },
+    {
+      "epoch": 5,
+      "phase": "fine-tune",
+      "train_loss": 0.3771905079483986,
+      "train_acc": 0.9124139908256881,
+      "val_loss": 0.44131983804702757,
+      "val_acc": 0.865,
+      "seconds": 50.23016381263733
+    },
+    {
+      "epoch": 6,
+      "phase": "fine-tune",
+      "train_loss": 0.31751267054895743,
+      "train_acc": 0.9263904816513762,
+      "val_loss": 0.41285410928726196,
+      "val_acc": 0.886,
+      "seconds": 47.493841886520386
+    },
+    {
+      "epoch": 7,
+      "phase": "fine-tune",
+      "train_loss": 0.2763596238277921,
+      "train_acc": 0.9367115825688074,
+      "val_loss": 0.37744870007038117,
+      "val_acc": 0.886,
+      "seconds": 48.63954210281372
+    },
+    {
+      "epoch": 8,
+      "phase": "fine-tune",
+      "train_loss": 0.23639101077110394,
+      "train_acc": 0.948394495412844,
+      "val_loss": 0.25783662176132205,
+      "val_acc": 0.929,
+      "seconds": 625.561429977417
+    },
+    {
+      "epoch": 9,
+      "phase": "fine-tune",
+      "train_loss": 0.2105396694136322,
+      "train_acc": 0.9563503440366973,
+      "val_loss": 0.27166048002243043,
+      "val_acc": 0.922,
+      "seconds": 35.58812499046326
+    },
+    {
+      "epoch": 10,
+      "phase": "fine-tune",
+      "train_loss": 0.1976943876628482,
+      "train_acc": 0.9606508027522935,
+      "val_loss": 0.2674670389890671,
+      "val_acc": 0.92,
+      "seconds": 34.84286117553711
+    }
+  ]
+}

@@ -3,10 +3,28 @@
 __pycache__/
 *.pyc
 
-# Dataset images: rebuilt with `python train.py prepare` (see data/dataset_info.json)
+# Dataset images and video frames: rebuilt with `python train.py prepare` / `prepare-video`
 data/*
 !data/dataset_info.json
+data_video/*
+!data_video/dataset_info.json
+data_flux/*
+!data_flux/dataset_info.json
+data_video_new/*
+!data_video_new/dataset_info.json
+
+# State-of-the-art detectors downloaded by scripts/setup_sota_*.sh
+external/
 
 # Local settings
 .claude/
 .DS_Store
+
+# Lock files Word and PowerPoint create while a document is open
+~$*
+
+# The submission archive
+*.zip
+
+# The report and the slides are handed in separately
+report/

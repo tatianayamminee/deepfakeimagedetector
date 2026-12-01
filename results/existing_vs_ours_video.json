@@ -1,0 +1,41 @@
+{
+ "summary": {
+  "clips": 1040,
+  "set": "1040 test clips (20 unseen actions)",
+  "D3 (ICCV 2025)": {
+   "accuracy": 0.5759615384615384,
+   "real_correct": 0.995,
+   "ai_caught": 0.004545454545454545,
+   "roc_auc": 0.45396212121212126,
+   "ai_caught_by_generator": {
+    "animatediff": 0.0,
+    "cogvideox": 0.0,
+    "runway": 0.0,
+    "svd": 0.0,
+    "veo": 0.05,
+    "videopoet": 0.0125
+   },
+   "threshold": 0.5677371621131897,
+   "seconds_per_clip": 1.49500370345956,
+   "params_millions": 121.253376,
+   "trained_on": "nothing (training-free); X-CLIP encoder pretrained on Kinetics-400"
+  },
+  "Ours": {
+   "accuracy": 0.825,
+   "real_correct": 0.7233333333333334,
+   "ai_caught": 0.9636363636363636,
+   "roc_auc": 0.9493977272727272,
+   "ai_caught_by_generator": {
+    "animatediff": 0.99,
+    "cogvideox": 0.91,
+    "runway": 0.975,
+    "svd": 0.99,
+    "veo": 0.95,
+    "videopoet": 0.9625
+   },
+   "seconds_per_clip": 0.07313910684584138,
+   "params_millions": 2.983484,
+   "trained_on": "DeepAction video frames (70 other actions) + Defactify images"
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+  "train_minutes": 61.08009458382924,
+  "device": "mps",
+  "epochs": [
+    {
+      "epoch": 1,
+      "phase": "heads only",
+      "train_loss": 1.006645420275697,
+      "train_acc": 0.7034116972477065,
+      "val_loss": 0.7031868543624878,
+      "val_acc": 0.81,
+      "seconds": 151.07328414916992
+    },
+    {
+      "epoch": 2,
+      "phase": "heads only",
+      "train_loss": 0.8391130126397545,
+      "train_acc": 0.7905676605504587,
+      "val_loss": 0.6680243515968323,
+      "val_acc": 0.827,
+      "seconds": 140.44714498519897
+    },
+    {
+      "epoch": 3,
+      "phase": "fine-tune",
+      "train_loss": 0.615338917445699,
+      "train_acc": 0.8476920871559633,
+      "val_loss": 0.48678146266937256,
+      "val_acc": 0.841,
+      "seconds": 464.086718082428
+    },
+    {
+      "epoch": 4,
+      "phase": "fine-tune",
+      "train_loss": 0.42491119156736845,
+      "train_acc": 0.8960005733944955,
+      "val_loss": 0.5501153510808945,
+      "val_acc": 0.873,
+      "seconds": 27502.629532814026
+    },
+    {
+      "epoch": 5,
+      "phase": "fine-tune",
+      "train_loss": 0.34470719557016266,
+      "train_acc": 0.9181479357798165,
+      "val_loss": 0.7193978527784347,
+      "val_acc": 0.821,
+      "seconds": 421.6606557369232
+    },
+    {
+      "epoch": 6,
+      "phase": "fine-tune",
+      "train_loss": 0.26508010141209726,
+      "train_acc": 0.9362815366972477,
+      "val_loss": 0.36874803483486174,
+      "val_acc": 0.899,
+      "seconds": 444.11195397377014
+    },
+    {
+      "epoch": 7,
+      "phase": "fine-tune",
+      "train_loss": 0.21281876490203613,
+      "train_acc": 0.951118119266055,
+      "val_loss": 0.5341521493196487,
+      "val_acc": 0.857,
+      "seconds": 401.7954742908478
+    },
+    {
+      "epoch": 8,
+      "phase": "fine-tune",
+      "train_loss": 0.1457131535600905,
+      "train_acc": 0.9666714449541285,
+      "val_loss": 0.23380914831161498,
+      "val_acc": 0.931,
+      "seconds": 413.155198097229
+    },
+    {
+      "epoch": 9,
+      "phase": "fine-tune",
+      "train_loss": 0.10075041474005499,
+      "train_acc": 0.9789994266055045,
+      "val_loss": 0.2869034925699234,
+      "val_acc": 0.92,
+      "seconds": 644.272047996521
+    },
+    {
+      "epoch": 10,
+      "phase": "fine-tune",
+      "train_loss": 0.08385249907407191,
+      "train_acc": 0.9820814220183486,
+      "val_loss": 0.2573433459997177,
+      "val_acc": 0.928,
+      "seconds": 3653.4747681617737
+    }
+  ],
+  "train_minutes_note": "estimated from the uninterrupted epochs: the laptop slept during this run"
+}
