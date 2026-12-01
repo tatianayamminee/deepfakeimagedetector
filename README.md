@@ -86,7 +86,7 @@ that our method would beat them on their own benchmarks. For video, the 82.5% is
 | Is it luck? | The two MobileNets trained three times each with different random seeds; a 95% confidence interval on every accuracy | MobileNetV3-Large 95.8% ± 0.4, MobileNetV3-Small 94.7% ± 0.6. Differences under about one point are not real differences |
 | A new image generator (FLUX) | 1,000 FLUX.1-dev images the models never saw, with our 1,000 real test photos | MobileNetV3-Large catches 75% of them (94% on generators it knows); after adding 1,400 FLUX images to training: 88%. The final vote, never trained on FLUX, catches 83% |
 | New video generators (Sora, Veo 3) | 40 Sora, 40 Veo 3 and 40 new real clips (ComGenVid) | The video model is right on 50% (guessing). After retraining with 100 of their clips: 74% |
-| False alarms on real videos | Retrained the video model with 350 more real clips | Not solved: on the original test it still flags about one real clip in nine, so the first video model stays in the app |
+| False alarms on real videos | Retrained the video model with 350 more real clips | Not solved: on the original test it flags 15% of the real clips (about one in seven), against 11% (one in nine) for the first video model, so the first video model stays in the app |
 
 Our own detectors fail on generators they never saw, exactly like NPR and D3 fail on ours. A small sample of the new
 generator repairs images well and video only partly, so a detector has to be updated all the time.
