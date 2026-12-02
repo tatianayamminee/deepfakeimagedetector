@@ -16,6 +16,10 @@ stress-tested our own models: repeated runs, and generators they had never seen 
 | 2 | State-of-the-art **image** detector: NPR (CVPR 2024), from GitHub | `bash scripts/setup_sota_image.sh` | `bash scripts/demo_sota_image.sh` |
 | 3 | State-of-the-art **video** detector: D3 (ICCV 2025), from GitHub | `bash scripts/setup_sota_video.sh` | `bash scripts/demo_sota_video.sh` |
 
+- `bash scripts/demo_ours.sh --share` also creates a public link and shows its QR code, so that an audience can
+  open the demo on their phones (photos in iPhone and Android formats are accepted). The link works while the
+  script keeps running on this computer and changes at every start, so a demo that is already running is left
+  alone; add `--restart` to restart it.
 - The two set-up scripts download the published code into `external/` (NPR: 48 MB; D3: 1 MB of code plus a 780 MB
   pretrained encoder, and it needs `ffmpeg`), then run it next to our model on the example files.
 - Our application has four tabs: "One image" (is this image real or AI?), "Two images" (side by side), "Video", and
@@ -86,7 +90,7 @@ that our method would beat them on their own benchmarks. For video, the 82.5% is
 | Is it luck? | The two MobileNets trained three times each with different random seeds; a 95% confidence interval on every accuracy | MobileNetV3-Large 95.8% ± 0.4, MobileNetV3-Small 94.7% ± 0.6. Differences under about one point are not real differences |
 | A new image generator (FLUX) | 1,000 FLUX.1-dev images the models never saw, with our 1,000 real test photos | MobileNetV3-Large catches 75% of them (94% on generators it knows); after adding 1,400 FLUX images to training: 88%. The final vote, never trained on FLUX, catches 83% |
 | New video generators (Sora, Veo 3) | 40 Sora, 40 Veo 3 and 40 new real clips (ComGenVid) | The video model is right on 50% (guessing). After retraining with 100 of their clips: 74% |
-| False alarms on real videos | Retrained the video model with 350 more real clips | Not solved: on the original test it still flags about one real clip in nine, so the first video model stays in the app |
+| False alarms on real videos | Retrained the video model with 350 more real clips | Not solved: on the original test it flags 15% of the real clips (about one in seven), against 11% (one in nine) for the first video model, so the first video model stays in the app |
 
 Our own detectors fail on generators they never saw, exactly like NPR and D3 fail on ours. A small sample of the new
 generator repairs images well and video only partly, so a detector has to be updated all the time.
@@ -222,7 +226,7 @@ On the 2,000 test images:
 Final vote, correctly classified by source: real photos 98.2%, Stable Diffusion 2.1 95.0%, SDXL 99.5%,
 Stable Diffusion 3 94.5%, DALL-E 3 100%, Midjourney v6 99.0%. After damage: JPEG 70 96.5%, JPEG 40 96.4%, blurred
 92.1%, half size 89.5%, half size + JPEG 50 88.5%. The single MobileNetV3-Large trained in 12 minutes on a laptop
-GPU (Apple M5); DINOv2 took about 45 minutes. The next two tables are for the single MobileNetV3-Large.
+GPU (Apple M5); DINOv2 took about 1 hour. The next two tables are for the single MobileNetV3-Large.
 
 **What augmentation buys.** Same model, same training, with and without augmentation:
 
@@ -247,7 +251,7 @@ the final one.
 | MobileNetV3-Small | 95.1% | 0.991 | 89.2% | 85.4% | 0.93 M | 0.05 | 3.7 MB | 6 min |
 | MobileNetV3-Large | 95.9% | 0.992 | 88.9% | 87.2% | 2.98 M | 0.21 | 11.9 MB | 12 min |
 | ResNet-50 | 94.3% | 0.988 | 93.0% | 86.7% | 23.5 M | 4.09 | 94 MB | about 1 hour |
-| DINOv2 ViT-S | **97.2%** | 0.997 | 92.4% | 87.5% | 21.6 M | 5.51 | 87 MB | about 45 min |
+| DINOv2 ViT-S | **97.2%** | 0.997 | 92.4% | 87.5% | 21.6 M | 5.51 | 87 MB | about 1 hour |
 
 ResNet-50 has 8 times the parameters and 20 times the arithmetic of MobileNetV3-Large, and it did not score higher
 on the test set (94.3% against 95.9%). It is steadier on blurred images (93.0% against 88.9%). So on this task the
@@ -280,6 +284,12 @@ real videos). A clip is judged by the average score of its frames.
   them alone tends to memorise them: it calls 19% of unseen real clips AI. Training on the image set as well, which
   has 7,000 more real photos, cuts that to 11%.
 - **Robust to degradation.** Frame accuracy stays between 86.1% and 90.4% under JPEG, blur and half-size tests.
+- **The application's rule gives almost the same score.** The table judges a clip by the average score of its
+  frames. The application counts the frames that look AI instead, and has a third verdict, "partly
+  AI-generated". On the same 1,040 clips that rule is right on 90.4% (a "partly" verdict counts as flagged). It
+  flags 96.8% of the AI clips (92.7% as AI, 4.1% as partly AI) and 14.3% of the real clips (11.0% as AI,
+  3.3% as partly AI), against 94.1% and 11.2% with the average. `python train.py evaluate --name video_detector`
+  prints both.
 
 The video model names the right generator for 81.4% of the AI frames. Training took 18 minutes on the laptop.
 
@@ -306,7 +316,9 @@ Figures: `results/detector/training_curves.png`, `results/detector/evaluation.pn
 - The image model knows five image generators and the video model six video generators. Content from other or newer
   generators, and heavily edited content, can fool them: the image vote catches 83% of FLUX images, and the video
   model is at chance on Sora and Veo 3 clips until it is retrained (see "Stress tests on our own models").
-- About one real video clip in nine is flagged as AI, and retraining with more real clips did not fix it.
+- About one real video clip in nine is flagged as AI, and retraining with more real clips did not fix it. With the
+  application's frame-counting rule it is about one in seven (14.3%), because one suspicious frame out of four is
+  already enough for "partly AI-generated".
 - The real photos all come from MS COCO and the real videos from 100 Pexels stock videos; material from very
   different cameras, phones or with heavy filters may be misjudged.
 - The video model judges each frame on its own. We tested adding motion with a GRU and it did not improve the

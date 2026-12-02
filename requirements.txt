@@ -9,3 +9,5 @@ pyarrow
 huggingface_hub
 opencv-python-headless
 timm
+qrcode
+pillow-heif

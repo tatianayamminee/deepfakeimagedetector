@@ -18,7 +18,11 @@ external/
 
 # Local settings
 .claude/
+.gradio/
 .DS_Store
+
+# The graph that `python video.py <file>` writes next to the video
+*.scores.png
 
 # Lock files Word and PowerPoint create while a document is open
 ~$*

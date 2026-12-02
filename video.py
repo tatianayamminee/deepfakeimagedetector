@@ -18,7 +18,11 @@ It uses the video model (models/video_detector.pt, trained on frames of real and
 file is missing it falls back to the image model. The same function is used by the "Video" tab of app.py.
 
 Limitation: each frame is checked on its own, so problems BETWEEN frames (flicker, a face that changes) are not
-seen. The next step for that is MobileNet + LSTM (an RNN) reading the sequence of frames.
+seen. We tested adding motion with a GRU (an RNN) that reads the sequence of frames, and it did not improve the
+result on this data (experiments/motion_gru.py).
+
+The main test score judges a clip by the AVERAGE score of its frames. The counting rule above is tested on the
+same clips too: `python train.py evaluate --name video_detector` reports both.
 """
 import argparse
 from pathlib import Path
@@ -45,7 +49,7 @@ def read_frames(path, n=16, short_side=256):
     video = cv2.VideoCapture(str(path))
     total, fps = int(video.get(cv2.CAP_PROP_FRAME_COUNT)), video.get(cv2.CAP_PROP_FPS) or 25.0
     if total <= 0:
-        raise ValueError(f"Cannot read video: {path}")
+        raise ValueError(f"This file could not be read as a video: {Path(path).name}")
     wanted = sorted({int(i) for i in np.linspace(0, total - 1, n + 2)[1:-1]})  # skip the very first / last frame
     frames, times = [], []
 
@@ -70,7 +74,7 @@ def read_frames(path, n=16, short_side=256):
             keep(*video.read(), index)
     video.release()
     if not frames:
-        raise ValueError(f"No frames could be decoded from: {path}")
+        raise ValueError(f"No picture could be read from this video: {Path(path).name}")
     return frames, times
 
 

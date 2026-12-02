@@ -11,19 +11,29 @@ app.py - the demo screens.
     python app.py                     our application: images and video in one website, http://127.0.0.1:7860
     python app.py --show all          our application plus the two state-of-the-art screens, as tabs
     python app.py --show sota-video   one screen only: one-image, image, video, learn, sota-image or sota-video
-    python app.py --share             also create a public link (use this on Colab)
+    python app.py --share             also create a public link, and show its QR code on this computer so that
+                                      people can open the demo on their phones (also needed on Colab)
 
 The scripts in scripts/ start them (demo_ours.sh, demo_sota_image.sh, demo_sota_video.sh).
 """
 import argparse
+import base64
+import io
 import json
 import time
+import webbrowser
 from pathlib import Path
 
 import gradio as gr
 
 from detector import analyze, explain, image_model_file, load_detector
 from video import analyze_video, video_model_file, video_seconds
+
+try:  # iPhones often store photos as HEIC files; with this library they open like any other picture
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+except ImportError:
+    pass
 
 ROOT = Path(__file__).resolve().parent
 MODEL_FILE = image_model_file()
@@ -33,6 +43,7 @@ if not MODEL_FILE.exists():
 MODEL = load_detector(MODEL_FILE, device="cpu")
 VIDEO_MODEL = load_detector(video_model_file(), device="cpu")
 EXISTING = {}  # the state-of-the-art models, loaded the first time their screen is used
+PUBLIC_URL = None  # the public link of the demo, set when the app is started with --share
 
 UNCERTAIN_BAND = 0.15  # probabilities within 50% +/- this are reported as "uncertain"
 
@@ -57,6 +68,10 @@ CSS = """
 .bars .track {height: 12px; border-radius: 6px; background: var(--border-color-primary);}
 .bars .track div {height: 100%; border-radius: 6px;}
 .bars b {text-align: right;}
+.phone {display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 4px;}
+.phone img {width: 300px; height: 300px; background: #fff; padding: 8px; border-radius: 12px;}
+.phone b {display: block; font-size: 28px; margin-bottom: 10px;}
+.phone span {font-size: 22px; font-family: ui-monospace, monospace; word-break: break-all;}
 """
 
 
@@ -473,8 +488,25 @@ GROUPS = {
 }
 
 
+def phone_block(request: gr.Request):
+    """With --share: the QR code of the public link. Shown on the presenter's own screen only, not on the phones."""
+    host = request.headers.get("x-forwarded-host") or request.headers.get("host", "")
+    if not PUBLIC_URL or not host.startswith(("127.0.0.1", "localhost")):
+        return gr.update(visible=False), ""
+    import qrcode  # only needed with --share
+
+    picture = io.BytesIO()
+    qrcode.make(PUBLIC_URL, border=4).save(picture, format="PNG")  # 4 = the white margin scanners expect
+    code = base64.b64encode(picture.getvalue()).decode()
+    return gr.update(visible=True), (f'<div class="phone"><img src="data:image/png;base64,{code}" alt="QR code of the demo">'
+                                     f'<div><b>Scan to try the detector on your phone</b><span>{PUBLIC_URL}</span></div></div>')
+
+
 def build(show="ours"):
     with gr.Blocks(title="Real or AI? Deepfake detector") as demo:
+        with gr.Accordion("Open this demo on your phone", visible=False) as phone_box:
+            phone = gr.HTML()
+        demo.load(phone_block, outputs=[phone_box, phone])
         if show in GROUPS:
             heading, screens = GROUPS[show]
             gr.Markdown(f"# {heading}\nCheck whether a picture or a video was AI-generated.")
@@ -491,9 +523,17 @@ def build(show="ours"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--show", default="ours", choices=[*GROUPS, *SCREENS], help="which screens to open")
-    parser.add_argument("--share", action="store_true", help="create a public link (needed on Colab)")
+    parser.add_argument("--share", action="store_true", help="create a public link and show its QR code")
     parser.add_argument("--port", type=int, default=7860)
     parser.add_argument("--no-browser", action="store_true", help="do not open a browser tab automatically")
     args = parser.parse_args()
-    build(args.show).launch(share=args.share, server_port=args.port, inbrowser=not (args.share or args.no_browser),
-                            css=CSS, theme=gr.themes.Soft())
+    demo = build(args.show)
+    _, local_url, PUBLIC_URL = demo.launch(share=args.share, server_port=args.port, css=CSS, theme=gr.themes.Soft(),
+                                           prevent_thread_lock=True)
+    # With a public link Gradio loads the page's scripts from a second server (Amazon). Turning the flag off again
+    # keeps the link and serves everything from this app, so a phone has only one address to reach: when that second
+    # server is slow or blocked, the page otherwise stays blank.
+    demo.share = False
+    if not args.no_browser:
+        webbrowser.open(local_url)  # the local address: that page is the one that shows the QR code
+    demo.block_thread()

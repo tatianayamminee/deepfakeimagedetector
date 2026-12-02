@@ -36,7 +36,24 @@
     "accuracy_ci95": [
       0.892307698726654,
       0.9269230961799622
-    ]
+    ],
+    "app_rule": {
+      "accuracy": 0.9038461538461539,
+      "accuracy_ci95": [
+        0.8855769038200378,
+        0.9211538434028625
+      ],
+      "real_clips_called": {
+        "real": 0.8566666666666667,
+        "partly_ai": 0.03333333333333333,
+        "ai": 0.11
+      },
+      "ai_clips_called": {
+        "real": 0.031818181818181815,
+        "partly_ai": 0.04090909090909091,
+        "ai": 0.9272727272727272
+      }
+    }
   },
   "generator_identification_accuracy": 0.8141666666666667,
   "robustness_accuracy": {

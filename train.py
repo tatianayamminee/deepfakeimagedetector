@@ -561,6 +561,16 @@ def evaluate(args):
                       "roc_auc": float(roc_auc_score(clip_y, clip_p)),
                       "real_correct": float((clip_p[clip_y == 0] < 0.5).mean()),
                       "ai_correct": float((clip_p[clip_y == 1] >= 0.5).mean())}
+        # The application does not average the frames: it counts the ones that look AI (video.verdict_text) and has a
+        # third verdict, "partly AI". The same clips under that rule; "partly AI" counts as flagged.
+        from video import AI_SHARE, PARTLY_SHARE
+        share = np.array([(p[clean["clip"] == c] >= 0.5).mean() for c in ids])
+        verdict = np.where(share >= AI_SHARE, 2, np.where(share >= PARTLY_SHARE, 1, 0))
+        called = lambda kind: {name: float((verdict[clip_y == kind] == k).mean())
+                               for k, name in enumerate(("real", "partly_ai", "ai"))}
+        clip_level["app_rule"] = {"accuracy": float(((verdict > 0) == clip_y).mean()),
+                                  "accuracy_ci95": confidence_interval((verdict > 0) == clip_y),
+                                  "real_clips_called": called(0), "ai_clips_called": called(1)}
 
     history_file = out_dir / "history.json"
     history = json.loads(history_file.read_text()) if history_file.exists() else None
@@ -632,6 +642,11 @@ def evaluate(args):
               f"(95% interval {clip_level['accuracy_ci95'][0]:.4f}-{clip_level['accuracy_ci95'][1]:.4f}) | "
               f"AUC {clip_level['roc_auc']:.4f} | real correct {clip_level['real_correct']:.1%} | "
               f"AI correct {clip_level['ai_correct']:.1%}")
+        rule = clip_level["app_rule"]
+        print(f"  whole clips, the application's rule (counting frames): accuracy {rule['accuracy']:.4f} | real clips "
+              f"called real {rule['real_clips_called']['real']:.1%}, partly AI {rule['real_clips_called']['partly_ai']:.1%}, "
+              f"AI {rule['real_clips_called']['ai']:.1%} | AI clips called AI {rule['ai_clips_called']['ai']:.1%}, "
+              f"partly AI {rule['ai_clips_called']['partly_ai']:.1%}, real {rule['ai_clips_called']['real']:.1%}")
     if known_generators:
         print(f"  generator identification accuracy: {metrics['generator_identification_accuracy']:.1%}")
     print("  robustness: " + ", ".join(f"{k} {v:.1%}" for k, v in robustness.items()))
